@@ -48,7 +48,7 @@ export const site = {
       headline: "Invited talk on Asset Allocation Models and Empirical Risk Models",
       venue: "Future Alpha Conference",
       note: "",
-      href: "https://www.alphaevents.com/events-futurealphaglobal/speakers",
+      href: "https://www.linkedin.com/feed/update/urn:li:activity:7388691869989494784/",
       image: "/news/future-alpha-panel.jpg",
     },
     {
