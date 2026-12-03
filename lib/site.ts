@@ -40,7 +40,7 @@ export const site = {
       headline: "Invited talk on Quant Model, Factor Model, and Machine Learning",
       venue: "Commodity Trading Week Americas",
       note: "",
-      href: "https://americas.commoditytradingweek.com/speakers",
+      href: "https://www.linkedin.com/feed/update/urn:li:activity:7473109614298038272/",
       image: "/news/commodity-trading-week-panel.jpg",
     },
     {
