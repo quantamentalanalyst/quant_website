@@ -23,8 +23,8 @@ export default function News() {
             <div className="min-w-0">
               {/* Content text matches the Bio section: JetBrains Mono 13/22.
                   When an item has href, the headline is a blue article link.
-                  When it also has an image, clicking opens the article in a new
-                  tab and raises the terminal-style Image Popup over this page. */}
+                  When it also has an image, clicking raises the terminal-style
+                  Image Popup over this page, with the article link inside. */}
               <div className="font-mono text-[13px] leading-[22px]">
                 <NewsHeadline
                   headline={n.headline}

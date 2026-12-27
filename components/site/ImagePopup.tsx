@@ -9,11 +9,13 @@ export default function ImagePopup({
   src,
   caption,
   credit,
+  href,
   onClose,
 }: {
   src: string;
   caption: string;
   credit?: string;
+  href?: string;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -56,6 +58,16 @@ export default function ImagePopup({
         <div className="px-4 pb-3 font-mono text-[12px] leading-[18px] text-accent">
           <div>{caption}</div>
           {credit && <div>{credit}</div>}
+          {href && (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-link no-underline hover:opacity-80"
+            >
+              {href.includes("linkedin.com") ? "View on LinkedIn" : "Open article"} ↗
+            </a>
+          )}
         </div>
 
         {/* Beveled Close button */}

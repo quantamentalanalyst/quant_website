@@ -3,9 +3,9 @@ import { useState } from "react";
 import ImagePopup from "./ImagePopup";
 
 // One news headline. When the item carries an image, clicking the headline
-// does both things the terminal does: follows the article link (new tab) and
-// raises the Image Popup window over this page. Items without an image are a
-// plain link; items without a link are plain text.
+// raises the Image Popup over this page, and the popup carries the article
+// link (opening it directly would cover the photo with a new tab). Items
+// without an image are a plain link; items with neither are plain text.
 export default function NewsHeadline({
   headline,
   href,
@@ -33,23 +33,23 @@ export default function NewsHeadline({
 
   return (
     <>
-      {href ? (
+      {image ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="cursor-pointer text-left text-link no-underline hover:opacity-80"
+        >
+          {label}
+        </button>
+      ) : href ? (
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => image && setOpen(true)}
           className="text-link no-underline hover:opacity-80"
         >
           {label}
         </a>
-      ) : image ? (
-        <button
-          onClick={() => setOpen(true)}
-          className="text-link no-underline hover:opacity-80"
-        >
-          {label}
-        </button>
       ) : (
         <span className="text-text">{headline}</span>
       )}
@@ -59,6 +59,7 @@ export default function NewsHeadline({
           src={image}
           caption={headline}
           credit={venue}
+          href={href}
           onClose={() => setOpen(false)}
         />
       )}
