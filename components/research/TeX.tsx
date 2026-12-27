@@ -14,7 +14,7 @@ export function TeXBlock({ children, eq }: { children: string; eq?: string }) {
   return (
     <div className="my-6 border-y border-rule py-5">
       <div className="relative flex items-center justify-center px-8 text-[1.05em]">
-        <span dangerouslySetInnerHTML={{ __html: html }} />
+        <span className="relative min-w-0 max-md:overflow-x-auto max-md:overflow-y-hidden" dangerouslySetInnerHTML={{ __html: html }} />
         {eq && <span className="absolute right-2 text-[11px] text-text-dim">({eq})</span>}
       </div>
     </div>

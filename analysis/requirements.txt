@@ -2,3 +2,7 @@ numpy>=1.26
 pandas>=2.1
 requests>=2.31
 statsmodels>=0.14
+scipy>=1.11
+scikit-learn>=1.4
+xgboost>=2.0
+pyarrow>=14

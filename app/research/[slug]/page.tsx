@@ -7,6 +7,7 @@ import ProfitDuPontArticle from "@/components/research/ProfitDuPontArticle";
 import MacroRegimeArticle from "@/components/research/MacroRegimeArticle";
 import SentimentTailsArticle from "@/components/research/SentimentTailsArticle";
 import AICrowdingArticle from "@/components/research/AICrowdingArticle";
+import QualityCashArticle from "@/components/research/QualityCashArticle";
 
 export async function generateStaticParams() {
   const items = await getAllResearch();
@@ -43,6 +44,8 @@ export default async function ResearchArticle({ params }: { params: Promise<{ sl
         <SentimentTailsArticle meta={meta} />
       ) : slug === "2026-09-16-ai-crowding" ? (
         <AICrowdingArticle meta={meta} />
+      ) : slug === "2026-12-27-quality-cash" ? (
+        <QualityCashArticle meta={meta} />
       ) : (
         // Draft fallback for entries without a full data-bound article yet.
         <article className="research-article mx-auto max-w-[760px] pb-16">

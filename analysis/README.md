@@ -12,3 +12,4 @@ runtime.
 | `dupont_roe.py` | Three Roads to ROE | SEC EDGAR XBRL + Yahoo + FRED |
 | `sentiment_tails.py` | Fear Buys Variance, Not Return | FRED API (needs free `FRED_API_KEY`) + Yahoo monthly |
 | `ai_crowding.py` | Factor or Crowd? Measuring AI Exposure and Crowding | SEC EDGAR 10-K text + XBRL frames + Yahoo daily + Kenneth R. French Data Library (first run ~1h, cached in `analysis/.cache/`) |
+| `quality_cash_fetch.py`, `quality_cash.py` | When Good Companies Burn Cash | SEC EDGAR XBRL frames (all filers) + Yahoo monthly + Kenneth R. French Data Library (first download ~25 min, cached in `analysis/.cache/`; set `SEC_USER_AGENT` to identify yourself to SEC) |

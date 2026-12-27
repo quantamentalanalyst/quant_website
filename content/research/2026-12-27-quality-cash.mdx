@@ -1,0 +1,20 @@
+---
+title: "When Good Companies Burn Cash: Is Quality Still Quality?"
+date: "2026-12-27"
+abstract: "Quality is usually measured on the income statement, where capital spending does not appear until it depreciates. That matters now: five hyperscalers earned $530bn of operating income over the latest twelve months while their combined free cash flow fell to $18bn, from a $247bn peak in early 2024. Using every non-financial SEC filer since 2010 (33,965 firm-years, including companies that later disappeared) and CRSP portfolios since 1963, I split the gap between earnings and free cash flow into net investment and working-capital accruals. Earnings that were reinvested persist as well as earnings received in cash (0.83 against 0.80); earnings tied up in working capital do not (0.45). Net investment by low-profit firms is followed by lower operating income; by high-profit firms it is not, although no gain beyond depreciation is measurable either. After controls, burning cash through accruals lowers the odds of still being in the top profitability tercile three years later by 13 points; burning it through investment has no significant effect beyond the first year. Machine learning adds a caution: cash-flow data does not improve out-of-sample forecasts of which quality firms last. Return evidence is weaker, and three of seven headline tests survive a multiple-testing correction."
+summary:
+  - "Quality survives a cash burn when the money goes into assets. Reinvested earnings persist as well as earnings received in cash (0.83 against 0.80); earnings tied up in working capital do not (0.45)."
+  - "Spending does not earn a visible bonus. Each dollar of net investment by a high-profit firm is followed by about 5 cents more operating income after three years, statistically zero, against 34 cents less at low-profit firms."
+  - "The biggest companies are the exception to watch: five hyperscalers earned $530bn of operating income in the latest twelve months and $18bn of free cash flow. This extends the quality score in [Three Roads to ROE](/research/2026-04-15-profit-dupont) and the [AI crowding piece](/research/2026-09-16-ai-crowding)."
+tags: ["quality", "free cash flow", "capex", "accruals", "machine learning", "factors", "ai"]
+driver: "quality"
+status: "published"
+readingTime: 19
+links:
+  data: ""
+  code: ""
+---
+
+The full article renders from a data-bound component (tables and charts read SEC
+EDGAR XBRL frames, Yahoo prices and the Kenneth R. French Data Library, with all
+statistics computed by `analysis/quality_cash.py`).
