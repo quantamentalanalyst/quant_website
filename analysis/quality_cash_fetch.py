@@ -4,6 +4,7 @@
     python analysis/quality_cash_fetch.py subs     # SIC, tickers, 10-K dates per filer
     python analysis/quality_cash_fetch.py prices   # Yahoo monthly prices
     python analysis/quality_cash_fetch.py ff       # Kenneth R. French Data Library
+    python analysis/quality_cash_fetch.py jkp      # Jensen-Kelly-Pedersen factor returns
 
 Everything is cached under analysis/.cache/quality_cash/, so reruns are free.
 SEC asks automated clients to identify themselves. Set SEC_USER_AGENT in your
@@ -39,11 +40,41 @@ DepreciationDepletionAndAmortization DepreciationAmortizationAndAccretionNet
 DepreciationAndAmortization Depreciation AmortizationOfIntangibleAssets
 ShareBasedCompensation PaymentsForRepurchaseOfCommonStock PaymentsOfDividends
 PaymentsOfDividendsCommonStock PaymentsToAcquireBusinessesNetOfCashAcquired
-AssetImpairmentCharges""".split()
+AssetImpairmentCharges GoodwillImpairmentLoss GoodwillAndIntangibleAssetImpairment
+ImpairmentOfLongLivedAssetsHeldForUse
+DeferredIncomeTaxExpenseBenefit DeferredIncomeTaxesAndTaxCredits
+IncreaseDecreaseInOperatingCapital IncreaseDecreaseInAccountsReceivable IncreaseDecreaseInReceivables
+IncreaseDecreaseInAccountsAndNotesReceivable IncreaseDecreaseInInventories
+IncreaseDecreaseInAccountsPayable IncreaseDecreaseInAccountsPayableTrade
+IncreaseDecreaseInAccountsPayableAndAccruedLiabilities IncreaseDecreaseInAccruedLiabilities
+IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets IncreaseDecreaseInPrepaidExpense
+IncreaseDecreaseInOtherOperatingAssets IncreaseDecreaseInOtherOperatingLiabilities
+IncreaseDecreaseInContractWithCustomerLiability IncreaseDecreaseInDeferredRevenue
+IncreaseDecreaseInOtherOperatingCapitalNet IncreaseDecreaseInEmployeeRelatedLiabilities
+IncreaseDecreaseInAccruedIncomeTaxesPayable
+NetCashProvidedByUsedInFinancingActivities ProceedsFromIssuanceOfCommonStock
+FinanceLeasePrincipalPayments
+IncreaseDecreaseInOtherCurrentAssets IncreaseDecreaseInOtherNoncurrentAssets
+IncreaseDecreaseInOtherCurrentLiabilities IncreaseDecreaseInOtherNoncurrentLiabilities
+IncreaseDecreaseInAccountsReceivableAndOtherOperatingAssets
+IncreaseDecreaseInAccountsPayableAndOtherOperatingLiabilities
+IncreaseDecreaseInAccruedLiabilitiesAndOtherOperatingLiabilities
+IncreaseDecreaseInOtherAccruedLiabilities IncreaseDecreaseInIncomeTaxesReceivable
+IncreaseDecreaseInIncomeTaxes
+IncreaseDecreaseInContractWithCustomerAsset IncreaseDecreaseInUnbilledReceivables
+IncreaseDecreaseInRealEstate IncreaseDecreaseInCustomerDeposits
+GainLossOnDispositionOfAssets GainLossOnSaleOfPropertyPlantEquipment GainLossOnDispositionOfAssets1
+GainLossOnSaleOfBusiness GainLossOnInvestments GainsLossesOnExtinguishmentOfDebt
+IncomeLossFromDiscontinuedOperationsNetOfTax IncomeLossFromEquityMethodInvestments
+EquitySecuritiesFvNiGainLoss UnrealizedGainLossOnDerivatives
+BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1
+""".split()
 SHARES = ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"]
 INSTANT = """Assets StockholdersEquity CashAndCashEquivalentsAtCarryingValue
 PropertyPlantAndEquipmentNet LongTermDebt LongTermDebtNoncurrent
-LiabilitiesCurrent AssetsCurrent""".split()
+LiabilitiesCurrent AssetsCurrent
+Goodwill IntangibleAssetsNetExcludingGoodwill FiniteLivedIntangibleAssetsNet
+AccountsReceivableNetCurrent InventoryNet AccountsPayableCurrent LongTermDebtCurrent""".split()
 FF = ["F-F_Research_Data_5_Factors_2x3", "F-F_Momentum_Factor", "25_Portfolios_OP_INV_5x5",
       "49_Industry_Portfolios", "Portfolios_Formed_on_OP", "Portfolios_Formed_on_INV",
       "32_Portfolios_ME_OP_INV_2x4x4", "Siccodes49"]
@@ -128,7 +159,7 @@ def frames():
         rows = [] if r is None else [[d["cik"], d.get("start"), d["end"], d["val"], d["accn"]] for d in r.json()["data"]]
         dump(p, rows)
 
-    run(jobs, one, 8)
+    run([j for j in jobs if not (out / f"{j[0]}__{j[1]}.json.gz").exists()], one, 16)
 
 
 def subs():
@@ -228,8 +259,19 @@ def ff():
                 break
 
 
+def jkp():
+    """Published US factor returns, Jensen, Kelly and Pedersen (jkpfactors.com)."""
+    out = CACHE / "jkp"
+    out.mkdir(parents=True, exist_ok=True)
+    for w in ("vw_cap", "ew"):
+        p = out / f"{w}.zip"
+        if not p.exists():
+            p.write_bytes(get("https://jkpfactors-data.s3.amazonaws.com/public/%5Busa%5D_%5Ball_factors%5D_%5Bmonthly%5D_"
+                              f"%5B{w}%5D.zip", Limiter(2), "Mozilla/5.0").content)
+
+
 if __name__ == "__main__":
     for stage in sys.argv[1:]:
         t0 = time.time()
-        {"frames": frames, "subs": subs, "prices": prices, "ff": ff}[stage]()
+        {"frames": frames, "subs": subs, "prices": prices, "ff": ff, "jkp": jkp}[stage]()
         print(stage, f"{time.time() - t0:.0f}s", flush=True)
