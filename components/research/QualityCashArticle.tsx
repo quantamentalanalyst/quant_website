@@ -155,8 +155,6 @@ export default function QualityCashArticle({ meta }: { meta: ResearchMeta }) {
           <span className="text-text-faint">{site.name}</span>
         </div>
         <h1 className="text-[26px] leading-[1.15] text-text">{meta.title}</h1>
-        <p className="mt-2 text-[14px] leading-snug text-text-dim">Earnings persistence, incremental returns and the AI capex cycle</p>
-        <p className="mt-3 text-[10px] text-text-faint">Revised 28 December 2026. The first version overstated how quickly working capital fades and how well accruals work as a screen. <a href="#revision" className={link}>What changed</a></p>
       </header>
 
       <SummaryBox items={meta.summary} />
@@ -337,8 +335,8 @@ export default function QualityCashArticle({ meta }: { meta: ResearchMeta }) {
       <TeXBlock eq="4">{"D_t=\\sum_{v}\\frac{K_v}{L}\\;\\mathbf{1}\\{\\,0\\le t-v-\\ell<L\\,\\}"}</TeXBlock>
       <P>
         I use each company&apos;s actual quarterly capex, a six-month lag, and the average life that reproduces the depreciation it reports today. Holding capex flat, combined depreciation goes from {usd(H.dep)} to about{" "}
-        <Em>{usd(H.dep3)}</Em> in three years ({usd(H.dep3s["0"])} with no lag, {usd(H.dep3s["4"])} with a year). Run on past data, the method came out {Math.abs(bt(3, 2).flat_bias)}% too low on average three years ahead, against {Math.abs(bt(3, 2).old_bias)}% for the simpler
-        formula in the first version. Its typical miss was still {bt(3, 2).flat_mae}%, and {bt(3, 2).known_mae}% even when later capex is known, so read these as scenarios.
+        <Em>{usd(H.dep3)}</Em> in three years ({usd(H.dep3s["0"])} with no lag, {usd(H.dep3s["4"])} with a year). Run on past data, the method came out {Math.abs(bt(3, 2).flat_bias)}% too low on average three years ahead, against {Math.abs(bt(3, 2).old_bias)}% for a simple rule that moves depreciation up to the level of capex in equal steps over eight years.
+        The typical miss was still {bt(3, 2).flat_mae}%, and {bt(3, 2).known_mae}% even when later capex is known, so read these as scenarios.
       </P>
       <Table head={<><Th>$bn, trailing 12 months</Th><Th r>Capex</Th><Th r>Depr.</Th><Th r>Implied life</Th><Th r>Depr. in 3y</Th><Th r>Sales growth to hold margin</Th><Th r>Sales growth now</Th><Th r>Margin effect, growth as now</Th><Th r>Margin effect, no growth</Th></>}>
         {hyper.firms.map((x) => (
@@ -441,14 +439,6 @@ export default function QualityCashArticle({ meta }: { meta: ResearchMeta }) {
 
       {/* A */}
       <Section n="A" title="Appendix: robustness, definitions and limitations" />
-      <div id="revision" className="my-5 scroll-mt-20 border border-rule px-4 py-3 font-mono text-[11px] leading-[18px] text-text-dim">
-        <div className="section-label mb-1.5 text-accent">what changed on 28 December 2026</div>
-        <p>
-          The first version reported that &quot;working-capital accruals&quot; persist at 0.45. That figure mixed working capital with deferred tax, impairments, stock pay and one-off gains. Measured from the cash flow statement, working capital persists at {f(all.nwc.b, 2)}. Four things are different.
-          (1) Reinvested earnings are slightly less persistent than cash earnings, not equally so. (2) The three-year penalty for accrual-driven burns is no longer significant at 5%, and the two kinds of burn cannot be told apart. (3) A free-cash-flow screen works better than an accrual screen; I had recommended the reverse.
-          (4) The depreciation forecast now uses actual capex by quarter. A return result based only on companies listed today was removed from the main text.
-        </p>
-      </div>
       <Figure n={6} title="Two key estimates under other definitions and samples" source={`${SEC}; ${CALC}. 95% intervals. Dropping any single year moves the persistence gap between ${f(robust.loo.gapLo, 2)} and ${f(robust.loo.gapHi, 2)} and the high-profit payoff between ${f(robust.loo.payLo, 2)} and ${f(robust.loo.payHi, 2)}. The 2020-onward payoff rests on three annual clusters. Rows with one dot are changes that affect only the payoff test.`}>
         <Forest labelWidth={215} rowHeight={28} refs={[{ x: 0, label: "0" }]} xLabel="coefficient"
           series={[{ name: "Persistence: net investment − working capital", color: AMBER }, { name: "Payoff: high-profit net investment, 3 years", color: CYAN }]}
