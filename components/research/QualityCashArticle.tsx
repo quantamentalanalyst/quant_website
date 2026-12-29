@@ -157,6 +157,8 @@ export default function QualityCashArticle({ meta }: { meta: ResearchMeta }) {
         <h1 className="text-[26px] leading-[1.15] text-text">{meta.title}</h1>
       </header>
 
+      <div className="mt-6"><P>Merry Christmas!</P></div>
+
       <SummaryBox items={meta.summary} />
 
       <P>
